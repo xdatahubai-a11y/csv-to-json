@@ -1,0 +1,46 @@
+{
+  "summary": "CSV-to-JSON CLI tool using commander + csv-parse. Clean separation: CLI layer handles args, converter handles parsing, index wires them together. Streaming-first approach for memory efficiency.",
+  "decisions": [
+    {
+      "topic": "Project structure",
+      "decision": "src/index.ts (entry), src/cli.ts (arg parsing), src/converter.ts (CSV logic)",
+      "rationale": "Clean separation of concerns, each file under 200 lines",
+      "alternatives": ["Single file", "Monorepo with multiple packages"]
+    },
+    {
+      "topic": "CLI interface",
+      "decision": "csv2json <input> [-o output] [-d delimiter] [--pretty]",
+      "rationale": "Simple positional arg for input, optional flags for customization",
+      "alternatives": ["Subcommand-based", "Pipe-only stdin/stdout"]
+    },
+    {
+      "topic": "Output handling",
+      "decision": "Default to stdout, optional -o flag for file output",
+      "rationale": "Unix philosophy: composable with pipes, but file output for convenience",
+      "alternatives": ["Always write to file", "Interactive prompts"]
+    },
+    {
+      "topic": "Error handling",
+      "decision": "Typed errors with meaningful messages, process.exit(1) on failure",
+      "rationale": "CLI tools should exit with non-zero on error for scripting",
+      "alternatives": ["Throw and let Node crash", "Return error codes"]
+    }
+  ],
+  "fileStructure": [
+    "src/index.ts",
+    "src/cli.ts",
+    "src/converter.ts",
+    "tests/converter.test.ts",
+    "tests/cli.test.ts",
+    "tsconfig.json",
+    "package.json",
+    "test.csv"
+  ],
+  "nextSteps": [
+    "Initialize project and install dependencies",
+    "Implement converter.ts with csv-parse streaming",
+    "Implement cli.ts with commander setup",
+    "Wire together in index.ts",
+    "Write tests with vitest"
+  ]
+}
